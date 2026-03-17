@@ -46,7 +46,6 @@ data class NewsDto(
 }
     private fun parseDate(dateString: String): Date {
         return try {
-            // Пробуем разные форматы даты
             val formats = listOf(
                 "yyyy-MM-dd'T'HH:mm:ssZ",
                 "yyyy-MM-dd'T'HH:mm:ssXXX",
@@ -57,7 +56,6 @@ data class NewsDto(
                 try {
                     return SimpleDateFormat(format, Locale.US).parse(dateString) ?: Date()
                 } catch (e: Exception) {
-                    // Пробуем следующий формат
                 }
             }
             Date()
